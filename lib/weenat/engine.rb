@@ -9,7 +9,12 @@ module Weenat
       app.config.i18n.load_path += Dir[Weenat::Engine.root.join('config', 'locales', '**', '*.yml')]
     end
 
-    initializer :ekylibre_weenat_integration do
+    # `config.to_prepare` et non `initializer` : Rails 7 supprime le chargeur
+    # classique et n'installe le chargeur principal que dans le *finisher*,
+    # après les initialiseurs. La constante d'intégration, qui est du code
+    # applicatif de l'engine, n'y est pas encore autochargeable. `to_prepare`
+    # s'exécute juste après le démarrage, et à chaque rechargement.
+    config.to_prepare do
       Weenat::WeenatIntegration.on_check_success do
         WeenatFirstRunJob.perform_later
       end
