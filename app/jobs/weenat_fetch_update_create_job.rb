@@ -34,7 +34,7 @@ class WeenatFetchUpdateCreateJob < ActiveJob::Base
           # plot[:latitude]
           # plot[:longitude]
           # plot[:device_count]
-          geolocation = ::Charta.new_point(plot[:latitude], plot[:longitude]).to_ewkt
+          geolocation = ::Geo.new_point(plot[:latitude], plot[:longitude]).to_ewkt
 
           sensor = Sensor.find_or_create_by(
             vendor_euid: :weenat,

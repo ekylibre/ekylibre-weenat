@@ -1,4 +1,3 @@
-require 'rest-client'
 
 module Weenat
   mattr_reader :default_options do

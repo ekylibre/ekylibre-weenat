@@ -1,15 +1,12 @@
 module Weenat
   class Engine < ::Rails::Engine
-
-    initializer 'weenat.assets.precompile' do |app|
-      app.config.assets.precompile += %w[*.svg *.png]
-    end
-
-    initializer :i18n do |app|
+    initializer :weenat_i18n do |app|
       app.config.i18n.load_path += Dir[Weenat::Engine.root.join('config', 'locales', '**', '*.yml')]
     end
 
-    initializer :ekylibre_weenat_integration do
+    # Integration hooks: after initialization, the integration and jobs being
+    # autoloaded (Zeitwerk) constants that initializers must not reference
+    config.after_initialize do
       Weenat::WeenatIntegration.on_check_success do
         WeenatFirstRunJob.perform_later
       end
@@ -23,6 +20,5 @@ module Weenat
         end
       end
     end
-
   end
 end
